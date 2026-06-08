@@ -1,0 +1,323 @@
+/* === بخش افزودن تسک === */
+.add-task-container {
+  display: flex;
+  gap: 10px;
+  width: 30%;
+  margin-top: 20px;
+  margin-left: 50%;
+}
+
+.add-task-input {
+  flex: 1;
+  padding: 12px 14px;
+  border-radius: 8px;
+  border: 1px solid rgba(0, 0, 0, 0.6);
+  outline: none;
+  transition: 0.2s;
+  font-size: 16px;
+  text-align: right;
+}
+
+.add-task-input:focus {
+  border-color: #4f46e5;
+  box-shadow: 0 0 0 3px rgba(79, 70, 229, 0.2);
+}
+
+.add-task-btn {
+  width: 48px;
+  height: 48px;
+  border-radius: 50%;
+  border: none;
+  background: #4f46e5;
+  color: white;
+  font-size: 28px;
+  cursor: pointer;
+  transition: 0.25s;
+}
+
+.add-task-btn:hover {
+  background: #4338ca;
+  transform: scale(1.05);
+}
+
+.add-task-btn:active {
+  transform: scale(0.97);
+}
+/* === دکمه پاک‌کردن کل تسک‌ها === */
+.clear-btn {
+  margin-top: 20px;
+  padding: 10px;
+  background: rgba(153, 205, 50, 0.267);
+  color: black;
+  border-radius: 6px;
+  border: none;
+  cursor: pointer;
+  transition: 0.2s ease;
+  position: fixed;
+  bottom: 20px;
+  left: 50%;
+  transform: translateX(-50%);
+}
+
+.clear-btn:hover {
+  background: rgba(0, 139, 95, 0.684);
+}
+
+/* === عنوان === */
+.title {
+  text-align: right;
+  padding-right: 100px;
+  font-size: xx-large;
+  color: black;
+}
+
+/* === لیست تسک‌ها === */
+.task-list {
+  direction: rtl;
+  list-style: disc;
+  list-style-position: inside;
+  padding-right: 24px;
+  margin: 60px 0 0 0;
+  width: 30%;
+  margin-left: 40%;
+  font: 1em sans-serif;
+  position: relative;
+  right: -10px;
+}
+
+/* === هر تسک === */
+.task-list li,
+.task-item {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+
+  /* ظاهری ساده، بدون کادر */
+  background: none;
+  border: none;
+  border-radius: 0;
+  box-shadow: none;
+
+  padding: 6px 0;
+  font-size: 16px;
+  color: #333;
+  margin-bottom: 6px;
+  position: relative;
+}
+
+/* خط زیر هر تسک (ساده و تمیز) */
+.task-list li {
+  border-bottom: 1px solid #ddd;
+}
+
+/* hover بسیار لطیف (در صورت تمایل) */
+.task-list li:hover {
+  background: rgba(0, 0, 0, 0.03);
+}
+
+/* === دکمه سه‌نقطه === */
+.menu-button {
+  background: none;
+  border: none;
+  cursor: pointer;
+  font-size: 22px;
+  padding: 4px;
+  color: #757575;
+  transition: color 0.2s ease;
+  position: relative;
+  z-index: 10;
+}
+
+.menu-button:hover {
+  color: #333;
+}
+
+.menu-popup button {
+  background: rgba(255, 192, 203, 0.12);
+  padding: 6px 14px; /* ایجاد شکل بیضی */
+  border: none;
+  border-radius: 999px; /* راز بیضی شدن */
+  cursor: pointer;
+  margin-bottom: 6px;
+  width: 100%;
+  text-align: center;
+  backdrop-filter: blur(5px);
+  box-shadow:
+    0 8px 25px rgba(255, 105, 180, 0.12),
+    /* سایه صورتی خیلی ملایم */ 0 2px 8px rgba(0, 0, 0, 0.06);
+}
+
+/* هنگام هاور روی تسک، منو نمایش داده شود 
+.task-item:hover .menu-popup {
+  display: block;
+}*/
+.menu-option {
+  background: rgba(255, 255, 255, 0.25);
+  border-radius: 50px;
+  padding: 8px 16px;
+  margin: 6px 0;
+  cursor: pointer;
+  backdrop-filter: blur(6px);
+  transition: 0.2s;
+}
+
+/* افکت هاور خیلی ساده و سبک (اختیاری) */
+.menu-option:hover {
+  background: rgba(255, 255, 255, 0.4);
+}
+.edit-container {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-top: 6px;
+}
+
+.edit-container input {
+  flex: 1;
+  padding: 8px 12px;
+  border-radius: 12px;
+  border: none;
+  background: rgba(255, 192, 203, 0.12);
+  backdrop-filter: blur(6px);
+  outline: none;
+  box-shadow:
+    0 4px 14px rgba(255, 105, 180, 0.12),
+    0 1px 4px rgba(0, 0, 0, 0.08);
+}
+
+.edit-container button {
+  padding: 7px 16px;
+  border-radius: 999px; /* بیضی */
+  border: none;
+  cursor: pointer;
+  font-size: 14px;
+  backdrop-filter: blur(6px);
+  transition: 0.2s;
+  background: rgba(255, 192, 203, 0.1); /* صورتی خیلی کمرنگ */
+  box-shadow:
+    0 4px 12px rgba(255, 105, 180, 0.12),
+    0 2px 6px rgba(0, 0, 0, 0.08);
+}
+
+/* افکت هاور نرم */
+.edit-container button:hover {
+  background: rgba(255, 192, 203, 0.2);
+}
+
+/* اگر خواستی کمی تفاوت بدیم: ذخیره سبز ملایم، لغو قرمز ملایم */
+.save-btn {
+  color: #0f8f62;
+}
+
+.cancel-btn {
+  color: #c63b3b;
+}
+/* استایل ابر */
+.cloud-container {
+  width: 75%; /* یا هر عرضی که مناسب صفحه ات هست */
+  margin: 40px auto; /* این فاصله از بالا و پایین و وسط صفحه */
+  padding: 40px;
+
+  /* شکل ابر با گرادیان‌ها */
+  background:
+    radial-gradient(
+      circle at 20% 30%,
+      rgba(255, 255, 255, 0.9),
+      transparent 60%
+    ),
+    radial-gradient(
+      circle at 80% 30%,
+      rgba(255, 255, 255, 0.85),
+      transparent 65%
+    ),
+    radial-gradient(
+      circle at 50% 70%,
+      rgba(255, 255, 255, 0.92),
+      transparent 60%
+    );
+
+  backdrop-filter: blur(14px); /* افکت شیشه ای */
+
+  /* گوشه های گرد */
+  border-radius: 60px;
+  border: 1px solid rgba(255, 255, 255, 0.4);
+
+  /* سایه پف‌دار */
+  box-shadow:
+    0 20px 40px rgba(0, 0, 0, 0.12),
+    0 0 60px rgba(255, 255, 255, 0.6) inset,
+    0 0 120px rgba(255, 255, 255, 0.4) inset;
+
+  animation: cloudFloat 5s ease-in-out infinite alternate;
+}
+
+/* انیمیشن شناور شدن ابر */
+@keyframes cloudFloat {
+  from {
+    transform: translateY(0px);
+  }
+  to {
+    transform: translateY(8px);
+  }
+}
+
+/* استایل دکمه حذف همه (همون قبلی) */
+.clear-btn {
+  display: block; /* برای اینکه در خط خودش باشه و وسط چین بشه */
+  width: fit-content; /* عرض دکمه به اندازه محتواش */
+  margin: 30px auto 0 auto; /* فاصله از بالا و وسط چین کردن */
+  background: linear-gradient(135deg, #ff8da1, #ffc0cb);
+  color: white;
+  border: none;
+  border-radius: 40px;
+  padding: 12px 30px;
+  font-size: 16px;
+  font-weight: 600;
+  cursor: pointer;
+  box-shadow: 0 6px 15px rgba(255, 182, 193, 0.45);
+  transition: all 0.3s ease;
+}
+
+.clear-btn:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 10px 18px rgba(255, 182, 193, 0.55);
+}
+
+.clear-btn:active {
+  transform: translateY(0);
+  box-shadow: 0 4px 10px rgba(255, 182, 193, 0.4);
+}
+
+/* بقیه استایل‌های App.css شما (مثلا for App.header, title, AddTask, task-list, TaskItem...) */
+.App {
+  /* اینجا استایل‌های قبلی App رو بگذار */
+  text-align: center;
+}
+
+.App-header {
+  background-color: transparent; /* شفاف */
+  min-height: 10vh;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  font-size: calc(10px + 2vmin);
+  color: white; /* رنگ سفید برای متن هدر */
+}
+
+.title {
+  margin: 0;
+  padding: 20px;
+  font-family: "YourFancyFont", sans-serif; /* فونت فانتزی */
+  text-shadow: 2px 2px 8px rgba(0, 0, 0, 0.3); /* سایه برای خوانایی بهتر */
+}
+
+.task-list {
+  list-style: none;
+  padding: 0;
+  margin: 20px auto; /* وسط چین کردن لیست */
+  max-width: 500px; /* محدود کردن عرض لیست */
+  text-align: right; /* راست چین کردن آیتم‌های لیست */
+}
+
+/* ... استایل‌های دیگر ... */
